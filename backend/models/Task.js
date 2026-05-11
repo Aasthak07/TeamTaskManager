@@ -5,8 +5,11 @@ const taskSchema = new mongoose.Schema({
   description: { type: String },
   project: { type: mongoose.Schema.Types.ObjectId, ref: 'Project', required: true },
   assignedTo: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
-  status: { type: String, enum: ['Pending', 'In Progress', 'Completed'], default: 'Pending' },
-  dueDate: { type: Date }
+  assignedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  status: { type: String, enum: ['Todo', 'In Progress', 'Completed'], default: 'Todo' },
+  priority: { type: String, enum: ['Low', 'Medium', 'High'], default: 'Medium' },
+  dueDate: { type: Date },
+  submissionFile: { type: String }
 }, { timestamps: true });
 
 module.exports = mongoose.model('Task', taskSchema);

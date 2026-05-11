@@ -11,7 +11,9 @@ export default function Projects() {
   const [newProject, setNewProject] = useState({ name: '', description: '' });
 
   useEffect(() => {
-    fetchProjects();
+    if (user) {
+      fetchProjects();
+    }
   }, [user]);
 
   const fetchProjects = async () => {

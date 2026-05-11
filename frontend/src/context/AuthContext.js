@@ -27,8 +27,16 @@ export const AuthProvider = ({ children }) => {
     router.push('/dashboard');
   };
 
-  const signup = async (name, email, password, role) => {
-    const res = await api.post('/auth/signup', { name, email, password, role });
+  const adminLogin = async (email, password) => {
+    const res = await api.post('/auth/admin/login', { email, password });
+    localStorage.setItem('token', res.data.token);
+    localStorage.setItem('user', JSON.stringify(res.data.user));
+    setUser(res.data.user);
+    router.push('/admin/dashboard');
+  };
+
+  const signup = async (name, email, password) => {
+    const res = await api.post('/auth/signup', { name, email, password });
     localStorage.setItem('token', res.data.token);
     localStorage.setItem('user', JSON.stringify(res.data.user));
     setUser(res.data.user);
@@ -36,14 +44,19 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
+    const currentIsAdmin = user?.isAdmin;
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     setUser(null);
-    router.push('/login');
+    if (currentIsAdmin) {
+      router.push('/admin/login');
+    } else {
+      router.push('/login');
+    }
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, signup, logout, loading }}>
+    <AuthContext.Provider value={{ user, login, adminLogin, signup, logout, loading }}>
       {!loading && children}
     </AuthContext.Provider>
   );

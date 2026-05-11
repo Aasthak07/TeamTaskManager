@@ -20,7 +20,7 @@ const auth = async (req, res, next) => {
 };
 
 const isAdmin = (req, res, next) => {
-  if (req.user && req.user.role === 'Admin') {
+  if (req.user && req.user.isAdmin === true) {
     next();
   } else {
     res.status(403).json({ error: 'Access denied. Admin role required.' });

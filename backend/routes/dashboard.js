@@ -9,18 +9,25 @@ const router = new express.Router();
 router.get('/', auth, async (req, res) => {
   try {
     let taskFilter = {};
-    if (req.user.role === 'Admin') {
-      const projects = await Project.find({ owner: req.user._id });
+    if (req.user.isAdmin) {
+      const projects = await Project.find({ createdBy: req.user._id });
       const projectIds = projects.map(p => p._id);
       taskFilter = { project: { $in: projectIds } };
     } else {
-      taskFilter = { assignedTo: req.user._id };
+      const projects = await Project.find({ users: req.user._id });
+      const projectIds = projects.map(p => p._id);
+      taskFilter = { 
+        $or: [
+          { project: { $in: projectIds } },
+          { assignedTo: req.user._id }
+        ]
+      };
     }
 
-    const tasks = await Task.find(taskFilter);
+    const tasks = await Task.find(taskFilter).populate('project');
     const total = tasks.length;
     const completed = tasks.filter(t => t.status === 'Completed').length;
-    const pending = tasks.filter(t => t.status === 'Pending').length;
+    const pending = tasks.filter(t => t.status === 'Todo').length;
     const inProgress = tasks.filter(t => t.status === 'In Progress').length;
     
     const now = new Date();
@@ -32,7 +39,7 @@ router.get('/', auth, async (req, res) => {
       pending,
       inProgress,
       overdue,
-      recentTasks: tasks.slice(-5) // Basic recent tasks
+      recentTasks: tasks.slice(-5)
     });
   } catch (error) {
     res.status(500).json({ error: error.message });
