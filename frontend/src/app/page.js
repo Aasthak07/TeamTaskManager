@@ -55,9 +55,9 @@ export default function Home() {
             {/* Step 1 */}
             <div className="relative pl-6">
               <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-indigo-50"></div>
-              <h3 className="font-bold text-gray-900 text-lg">1. Employee Registration</h3>
+              <h3 className="font-bold text-gray-900 text-lg">1. User Registration</h3>
               <p className="text-gray-600 text-sm mt-1">
-                When a new employee creates an account via the User Sign Up page, their email ID is instantly securely registered into the backend system database.
+                When a new user creates an account via the User Sign Up page, their email ID is instantly securely registered into the backend system database.
               </p>
             </div>
 
@@ -66,7 +66,7 @@ export default function Home() {
               <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-indigo-50"></div>
               <h3 className="font-bold text-gray-900 text-lg">2. Dynamic Task Delegation</h3>
               <p className="text-gray-600 text-sm mt-1">
-                When the Admin creates a new project and attempts to assign a task, the system automatically fetches all registered users from the database. <span className="font-semibold text-indigo-600">The newly registered employee's email will instantly and automatically appear in the "Assign To" drop-down menu.</span>
+                When the Admin creates a new project and attempts to assign a task, the system automatically fetches all registered users from the database. <span className="font-semibold text-indigo-600">The newly registered user's email will instantly and automatically appear in the "Assign To" drop-down menu.</span>
               </p>
             </div>
 
@@ -75,7 +75,7 @@ export default function Home() {
               <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-indigo-50"></div>
               <h3 className="font-bold text-gray-900 text-lg">3. Personalized Dashboard</h3>
               <p className="text-gray-600 text-sm mt-1">
-                Once the task is delegated by the Admin, the employee logs in and immediately sees the task populated on their personalized workspace, complete with priority and deadline tracking.
+                Once the task is delegated by the Admin, the user logs in and immediately sees the task populated on their personalized workspace, complete with priority and deadline tracking.
               </p>
             </div>
 
@@ -84,7 +84,7 @@ export default function Home() {
               <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-green-500 ring-4 ring-green-50"></div>
               <h3 className="font-bold text-gray-900 text-lg">4. Final Submission</h3>
               <p className="text-gray-600 text-sm mt-1">
-                The employee uploads their project files (.zip) directly to the task. The system securely routes the file and auto-updates the task status to <span className="font-medium text-green-600">Completed</span> across both Admin and User dashboards.
+                The user uploads their project files (.zip) directly to the task. The system securely routes the file and auto-updates the task status to <span className="font-medium text-green-600">Completed</span> across both Admin and User dashboards.
               </p>
             </div>
 
