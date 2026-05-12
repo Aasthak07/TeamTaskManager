@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
+import { Shield } from 'lucide-react';
 
 export default function Home() {
   const { user } = useAuth();
@@ -42,49 +43,60 @@ export default function Home() {
         </div>
 
         {/* Right Column - Flowchart Documentation */}
-        <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 relative overflow-hidden">
-          <div className="absolute top-0 left-0 w-full h-1.5 bg-indigo-600"></div>
+        <div className="bg-white p-8 rounded-2xl shadow-xl border border-gray-100 relative overflow-hidden group hover:shadow-2xl transition-all duration-300">
+          <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-indigo-600 to-purple-600"></div>
           
-          <div className="mb-6">
-            <h2 className="text-2xl font-bold text-gray-900">System Workflow</h2>
-            <p className="text-sm text-gray-500 font-medium mt-1">Documentation for Employers & Evaluators</p>
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+              <Shield className="w-6 h-6 text-indigo-600" />
+              Project Workflow
+            </h2>
+            <p className="text-sm text-gray-500 font-medium mt-1">Full-Cycle Task Management System</p>
           </div>
           
-          <div className="relative border-l-2 border-indigo-100 ml-3 space-y-8">
+          <div className="relative border-l-2 border-indigo-100 ml-4 space-y-10">
             
             {/* Step 1 */}
-            <div className="relative pl-6">
-              <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-indigo-50"></div>
-              <h3 className="font-bold text-gray-900 text-lg">1. User Registration</h3>
-              <p className="text-gray-600 text-sm mt-1">
-                When a new user creates an account via the User Sign Up page, their email ID is instantly securely registered into the backend system database.
+            <div className="relative pl-8">
+              <div className="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-indigo-600 ring-4 ring-indigo-50 flex items-center justify-center">
+                <span className="text-[10px] text-white font-bold">1</span>
+              </div>
+              <h3 className="font-bold text-gray-900 text-lg leading-none">Admin & User Roles</h3>
+              <p className="text-gray-600 text-sm mt-2 leading-relaxed">
+                Secure authentication with role-based access. <span className="text-indigo-600 font-medium">Admins</span> manage the entire ecosystem, while <span className="text-indigo-600 font-medium">Users</span> focus on their assigned workspace.
               </p>
             </div>
 
             {/* Step 2 */}
-            <div className="relative pl-6">
-              <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-indigo-50"></div>
-              <h3 className="font-bold text-gray-900 text-lg">2. Dynamic Task Delegation</h3>
-              <p className="text-gray-600 text-sm mt-1">
-                When the Admin creates a new project and attempts to assign a task, the system automatically fetches all registered users from the database. <span className="font-semibold text-indigo-600">The newly registered user's email will instantly and automatically appear in the "Assign To" drop-down menu.</span>
+            <div className="relative pl-8">
+              <div className="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-indigo-600 ring-4 ring-indigo-50 flex items-center justify-center">
+                <span className="text-[10px] text-white font-bold">2</span>
+              </div>
+              <h3 className="font-bold text-gray-900 text-lg leading-none">Centralized Management</h3>
+              <p className="text-gray-600 text-sm mt-2 leading-relaxed">
+                Admins create projects and manage the team via the <span className="font-semibold italic">User Management</span> panel. All newly registered members are automatically indexed for task delegation.
               </p>
             </div>
 
             {/* Step 3 */}
-            <div className="relative pl-6">
-              <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-indigo-600 ring-4 ring-indigo-50"></div>
-              <h3 className="font-bold text-gray-900 text-lg">3. Personalized Dashboard</h3>
-              <p className="text-gray-600 text-sm mt-1">
-                Once the task is delegated by the Admin, the user logs in and immediately sees the task populated on their personalized workspace, complete with priority and deadline tracking.
+            <div className="relative pl-8">
+              <div className="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-indigo-600 ring-4 ring-indigo-50 flex items-center justify-center">
+                <span className="text-[10px] text-white font-bold">3</span>
+              </div>
+              <h3 className="font-bold text-gray-900 text-lg leading-none">Smart Task Delegation</h3>
+              <p className="text-gray-600 text-sm mt-2 leading-relaxed">
+                Assign tasks with specific priorities, deadlines, and descriptions. Assigned users receive instant updates on their personalized dashboards.
               </p>
             </div>
 
             {/* Step 4 */}
-            <div className="relative pl-6">
-              <div className="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-green-500 ring-4 ring-green-50"></div>
-              <h3 className="font-bold text-gray-900 text-lg">4. Final Submission</h3>
-              <p className="text-gray-600 text-sm mt-1">
-                The user uploads their project files (.zip) directly to the task. The system securely routes the file and auto-updates the task status to <span className="font-medium text-green-600">Completed</span> across both Admin and User dashboards.
+            <div className="relative pl-8">
+              <div className="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-green-500 ring-4 ring-green-50 flex items-center justify-center">
+                <span className="text-[10px] text-white font-bold">4</span>
+              </div>
+              <h3 className="font-bold text-gray-900 text-lg leading-none">Delivery & Tracking</h3>
+              <p className="text-gray-600 text-sm mt-2 leading-relaxed">
+                Users submit work by uploading project files directly. Statuses sync automatically, allowing for real-time progress tracking across the entire team.
               </p>
             </div>
 

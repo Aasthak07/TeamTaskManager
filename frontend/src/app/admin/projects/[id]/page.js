@@ -171,7 +171,12 @@ export default function ProjectDetails() {
                       {task.status}
                     </span>
                     {task.submissionFile && (
-                      <a href={`http://localhost:5000/uploads/${task.submissionFile}`} download target="_blank" className="text-xs bg-indigo-50 text-indigo-700 px-2 py-1 rounded border border-indigo-100 hover:bg-indigo-100">
+                      <a 
+                        href={`${(process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api').replace('/api', '')}/uploads/${task.submissionFile}`} 
+                        download 
+                        target="_blank" 
+                        className="text-xs bg-indigo-50 text-indigo-700 px-2 py-1 rounded border border-indigo-100 hover:bg-indigo-100"
+                      >
                         Download Zip
                       </a>
                     )}

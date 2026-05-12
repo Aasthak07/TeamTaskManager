@@ -11,6 +11,13 @@ const userRoutes = require('./routes/users');
 const path = require('path');
 
 const app = express();
+const fs = require('fs');
+
+// Ensure uploads directory exists
+const uploadDir = path.join(__dirname, 'uploads');
+if (!fs.existsSync(uploadDir)){
+    fs.mkdirSync(uploadDir);
+}
 
 app.use(cors());
 app.use(express.json());
