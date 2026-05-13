@@ -39,11 +39,32 @@ export default function Login() {
             Sign In
           </button>
         </form>
-        <div className="mt-6 text-center text-sm space-y-2">
+        <div className="mt-6 text-center text-sm space-y-4">
           <div>
             <span className="text-gray-600">Don't have an account? </span>
             <Link href="/signup" className="text-indigo-600 hover:text-indigo-800 font-medium">Sign up</Link>
           </div>
+          
+          <div className="pt-6 border-t border-gray-200">
+            <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">Reviewer Quick Access</p>
+            <div className="flex flex-col space-y-2">
+              <button 
+                onClick={() => login('alice@example.com', 'password')}
+                className="w-full bg-gray-100 text-gray-700 py-2 px-4 rounded hover:bg-gray-200 transition duration-200 text-sm font-medium border border-gray-300"
+              >
+                Login as Demo User
+              </button>
+              <p className="text-[10px] text-gray-400 text-center -mt-1">Email: alice@example.com | Pass: password</p>
+              
+              <Link 
+                href="/admin/login"
+                className="w-full bg-indigo-50 text-indigo-700 py-2 px-4 rounded hover:bg-indigo-100 transition duration-200 text-sm font-bold border border-indigo-200 block"
+              >
+                Go to Admin Portal
+              </Link>
+            </div>
+          </div>
+
           <div>
             <Link href="/" className="text-gray-500 hover:text-gray-800">&larr; Back to Home</Link>
           </div>

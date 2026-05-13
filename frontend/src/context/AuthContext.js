@@ -35,8 +35,8 @@ export const AuthProvider = ({ children }) => {
     router.push('/admin/dashboard');
   };
 
-  const signup = async (name, email, password) => {
-    const res = await api.post('/auth/signup', { name, email, password });
+  const signup = async (name, email, password, adminKey = null) => {
+    const res = await api.post('/auth/signup', { name, email, password, adminKey });
     localStorage.setItem('token', res.data.token);
     localStorage.setItem('user', JSON.stringify(res.data.user));
     setUser(res.data.user);

@@ -7,13 +7,14 @@ export default function Signup() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [adminKey, setAdminKey] = useState('');
   const { signup } = useAuth();
   const [error, setError] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await signup(name, email, password);
+      await signup(name, email, password, adminKey);
     } catch (err) {
       setError(err.response?.data?.error || 'Signup failed');
     }
@@ -42,6 +43,13 @@ export default function Signup() {
             <label className="block text-gray-700 text-sm font-bold mb-2">Password</label>
             <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required
                    className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div className="mb-6">
+            <label className="block text-gray-400 text-xs font-bold mb-2 uppercase tracking-wide">Admin Access Key (Optional)</label>
+            <input type="password" value={adminKey} onChange={(e) => setAdminKey(e.target.value)}
+                   placeholder="Enter key for admin privileges"
+                   className="w-full px-3 py-2 border border-gray-200 rounded focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm" />
+            <p className="text-[10px] text-gray-400 mt-1 italic">Hint: use "admin123" for testing</p>
           </div>
           <button type="submit" className="w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded hover:bg-indigo-700 transition duration-200 shadow-sm">
             Sign Up

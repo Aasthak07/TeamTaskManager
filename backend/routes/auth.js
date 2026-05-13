@@ -16,7 +16,14 @@ router.post('/signup', async (req, res) => {
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
-    const user = new User({ name, email, password: hashedPassword, isAdmin: false });
+    
+    // Check for secret admin key
+    let isAdmin = false;
+    if (req.body.adminKey && req.body.adminKey === process.env.ADMIN_SECRET_KEY) {
+      isAdmin = true;
+    }
+
+    const user = new User({ name, email, password: hashedPassword, isAdmin });
     await user.save();
 
     const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
